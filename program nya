@@ -1,0 +1,73 @@
+# halo sekarang saya akan latihan Dictionary
+
+menu={
+ 'food':'burger',
+ 'food1':'pizza',
+ 'food2':'kopi',
+ 'food3':'matcha',
+ 'price':2000,
+ 'price1':1500,
+ 'price2':200,
+ 'price3':300
+}
+total=0
+semua_pesanan=[]
+def makanan():
+ print(10*'='+'Menu'+'='*10)
+ print('1.',menu['food'],':',menu['price'])
+ print('2.',menu['food1'],':',menu['price1'])
+ print('3.',menu['food2'],':',menu['price2'])
+ print('4.',menu['food3'],':',menu['price3'])
+ print(f'Jika pemesanan selesai tekan tombol apa saja :)')
+makanan()
+while True:
+    print('\n')
+    pilihan=input('pilih menu:  ')
+    nama_pesanan=""
+    jumlah=0
+    if pilihan == menu['food'] or pilihan =='1':
+        jumlah = menu['price']
+        nama_pesanan = menu['food']
+    elif pilihan == menu['food1'] or pilihan == '2':
+        jumlah = menu['price1']
+        nama_pesanan = menu['food1']
+    elif pilihan == menu['food2'] or pilihan == '3':
+        jumlah = menu['price2']
+        nama_pesanan = menu['food2']
+    elif pilihan == menu['food3'] or pilihan == '4':
+        jumlah = menu['price3']
+        nama_pesanan = menu['food3']
+    else:
+        print('terimakasih telah membeli')
+        break
+    jumlah_pesanan=int(input("Berapa total pesanan: "))
+    subtotal=jumlah * jumlah_pesanan
+    total+= subtotal
+    
+    semua_pesanan.append(f"{nama_pesanan} x({jumlah_pesanan} ")
+    
+    print(f"Pesanan: {nama_pesanan}\nTotal pesanan {jumlah_pesanan}\nHarga sementara {total}")
+
+
+format_total=f"{total:,}".replace(',','.')
+print("\n")
+print("Ringkasan pemesanan:")
+
+for p in semua_pesanan:
+    print(f"{p}")
+    
+
+print(f"Total harga {format_total}")
+
+print("terimakasih telah membeli")
+
+print("="*20)
+
+
+
+
+
+
+
+
+
